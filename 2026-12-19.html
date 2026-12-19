@@ -991,7 +991,7 @@
             '바다 속에서 헤엄치며 살았어요',
             '몸집이 참새보다 훨씬 작아요'
           ],
-          quizAnswer: 1,
+          quizAns: '몸집은 말만한데 앞다리가 티라노사우루스처럼 짧아요',
           quizExplain: 'V. 판도닉스는 새와 가까운 깃털 공룡 무리이면서도 말만 한 몸집에 앞다리는 티라노사우루스처럼 짧은 특징을 가지고 있어요.'
         },
         {
@@ -1318,12 +1318,14 @@
       const fb = box.querySelector('.quiz-feedback');
       const key = `quiz_${issue.date}_${idx}`;
 
+      const correctAns = a.quizAns ?? (typeof a.quizAnswer === 'number' && a.quizOptions ? a.quizOptions[a.quizAnswer] : undefined);
+
       function applyPick(pick) {
         box.querySelectorAll('.ox-btn, .mc-btn').forEach(b => {
           b.classList.remove('correct', 'wrong');
-          if (b.dataset.pick === pick) b.classList.add(pick === a.quizAns ? 'correct' : 'wrong');
+          if (b.dataset.pick === pick) b.classList.add(pick === correctAns ? 'correct' : 'wrong');
         });
-        fb.textContent = (pick === a.quizAns ? '🎉 정답이에요! ' : '💡 아쉬워요! ') + a.quizExplain;
+        fb.textContent = (pick === correctAns ? '🎉 정답이에요! ' : '💡 아쉬워요! ') + a.quizExplain;
       }
 
       const saved = getStored(key);
