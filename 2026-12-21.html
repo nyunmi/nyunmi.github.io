@@ -101,45 +101,24 @@
   .masthead-title {
     font-family: 'Jua', 'Do Hyeon', sans-serif;
     font-size: clamp(28px, 6vw, 42px);
-    letter-spacing: -0.07em;
-    font-stretch: 92%;
+    letter-spacing: 0;
     margin: 0;
     line-height: 1.15;
     font-weight: 400;
-    -webkit-text-stroke: 1px rgba(128, 128, 128, 0.05);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    color: var(--ink);
   }
 
   .masthead-title .hl {
-    font-family: 'Black Han Sans', 'Do Hyeon', sans-serif;
-    font-weight: 900;
-    letter-spacing: -0.07em;
-    background: linear-gradient(180deg, #0F4C81 0%, #1D6FA5 45%, #46A0FF 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
-    display: inline-block;
-    transform: scaleX(0.92);
-    transform-origin: center;
+    font-family: inherit;
+    font-weight: 400;
+    letter-spacing: inherit;
+    color: var(--blue);
   }
 
   .masthead-title .light {
-    font-family: 'Jua', 'Do Hyeon', sans-serif;
+    font-family: inherit;
     font-weight: 400;
-    letter-spacing: -0.07em;
-    display: inline-block;
-    transform: scaleX(0.92);
-    transform-origin: center;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .masthead-title .hl {
-      background: linear-gradient(180deg, #46A0FF 0%, #AFDEFF 55%, #FFFFFF 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-    }
+    letter-spacing: inherit;
   }
 
   .masthead-sub {
